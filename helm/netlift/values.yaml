@@ -1,0 +1,191 @@
+global:
+  imageRegistry: ghcr.io/the-christopher-robin/netlift
+  imagePullPolicy: IfNotPresent
+
+services:
+  catalogApi:
+    name: catalog-api
+    replicas: 2
+    image:
+      repository: catalog-api
+      tag: latest
+    port: 8080
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    autoscaling:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 10
+      targetCPUUtilization: 70
+
+  orderApi:
+    name: order-api
+    replicas: 2
+    image:
+      repository: order-api
+      tag: latest
+    port: 8080
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    autoscaling:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 8
+      targetCPUUtilization: 70
+
+  paymentApi:
+    name: payment-api
+    replicas: 2
+    image:
+      repository: payment-api
+      tag: latest
+    port: 8080
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    autoscaling:
+      enabled: false
+      minReplicas: 2
+      maxReplicas: 6
+      targetCPUUtilization: 70
+
+  userApi:
+    name: user-api
+    replicas: 2
+    image:
+      repository: user-api
+      tag: latest
+    port: 8080
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    autoscaling:
+      enabled: false
+      minReplicas: 2
+      maxReplicas: 6
+      targetCPUUtilization: 70
+
+  notificationApi:
+    name: notification-api
+    replicas: 1
+    image:
+      repository: notification-api
+      tag: latest
+    port: 8080
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 250m
+        memory: 128Mi
+    autoscaling:
+      enabled: false
+      minReplicas: 1
+      maxReplicas: 4
+      targetCPUUtilization: 80
+
+  gatewayApi:
+    name: gateway-api
+    replicas: 2
+    image:
+      repository: gateway-api
+      tag: latest
+    port: 8080
+    resources:
+      requests:
+        cpu: 200m
+        memory: 256Mi
+      limits:
+        cpu: 1000m
+        memory: 512Mi
+    autoscaling:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 12
+      targetCPUUtilization: 60
+
+  inventoryApi:
+    name: inventory-api
+    replicas: 2
+    image:
+      repository: inventory-api
+      tag: latest
+    port: 8080
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    autoscaling:
+      enabled: false
+      minReplicas: 2
+      maxReplicas: 6
+      targetCPUUtilization: 70
+
+  reportingApi:
+    name: reporting-api
+    replicas: 1
+    image:
+      repository: reporting-api
+      tag: latest
+    port: 8080
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    autoscaling:
+      enabled: false
+      minReplicas: 1
+      maxReplicas: 4
+      targetCPUUtilization: 80
+
+  searchApi:
+    name: search-api
+    replicas: 2
+    image:
+      repository: search-api
+      tag: latest
+    port: 8080
+    resources:
+      requests:
+        cpu: 150m
+        memory: 256Mi
+      limits:
+        cpu: 750m
+        memory: 512Mi
+    autoscaling:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 10
+      targetCPUUtilization: 65
+
+ingress:
+  enabled: true
+  className: nginx
+  host: netlift.local
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /

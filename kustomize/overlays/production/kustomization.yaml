@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: netlift-production
+
+resources:
+  - ../../base
+
+patches:
+  - path: replica-patch.yaml
+  - path: resource-patch.yaml
+
+configMapGenerator:
+  - name: netlift-env
+    literals:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - LOG_LEVEL=Warning
